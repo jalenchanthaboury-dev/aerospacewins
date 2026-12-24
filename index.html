@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Aerospace Play</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+.page{min-height:100vh;background:#EEF3FA;color:#0E1B33;font-family:Inter,sans-serif;font-size:17px;line-height:1.55}
+.page a{color:#0A58B5;text-underline-offset:3px}.page a:hover{color:#073F82}
+.page h1,.page h2,.page h3,.num,.big{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.page p{margin:0}.page ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.wrap{max-width:1180px;margin:0 auto;box-sizing:border-box;padding:0 clamp(16px,4vw,40px)}
+.hero{position:relative;overflow:hidden;background:#081226;color:#fff}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.hw{position:relative;min-height:460px;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-top:48px;padding-bottom:48px}
+.page h1{font-size:clamp(36px,5vw,58px);line-height:1.08;max-width:720px}
+.hw p{font-size:22px;color:#DCE7F8;max-width:560px}.hw p b{color:#FFB454}.by{color:#B4C5E2}
+.orb{transform-origin:1110px 400px;transform:rotate(-38deg);animation:orb 26s linear infinite}
+@keyframes orb{from{transform:rotate(-38deg)}to{transform:rotate(322deg)}}
+.main{display:flex;flex-direction:column;gap:80px;padding-top:68px;padding-bottom:40px}
+.sec{display:flex;flex-direction:column;gap:14px}.page h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;max-width:820px}
+.lead{font-size:19px;color:#4A5975}.note{font-size:16px;color:#4A5975;max-width:860px}
+.page input[type=radio],.page input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.tabs{background:#fff;border-radius:20px;padding:20px;margin-top:10px}
+.tb,.op{display:flex;flex-wrap:wrap;gap:10px}
+.tb label,.op label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;padding:10px 20px;border-radius:999px;background:#EAF1FB;color:#0A4A99;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.tb label{flex:1 1 220px}.tb label:hover,.op label:hover{background:#D7E6FA}
+.tb label:has(:checked),.op label:has(:checked),.tb:not(:has(:checked)) label:first-child,.op:not(:has(:checked)) label:first-child{background:#0A58B5;color:#fff}
+.page label:has(:focus-visible){outline:3px solid #E07A00;outline-offset:2px}
+.pn{display:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center;padding:32px 20px 16px;min-height:290px}
+.tabs:has(.t1:checked) .p1,.tabs:has(.t2:checked) .p2,.tabs:has(.t3:checked) .p3,.tabs:not(:has(:checked)) .p1{display:grid;animation:show .3s ease-out}
+.tx{display:flex;flex-direction:column;gap:12px}.big{font-size:clamp(40px,5vw,60px);line-height:1;color:#0A58B5}.st{font-size:20px}
+.viz{display:flex;justify-content:center;align-items:flex-end;gap:36px}.bc{display:flex;flex-direction:column;align-items:center;gap:6px;width:130px}
+.bar{width:100%;border-radius:10px 10px 0 0;transform-origin:bottom;animation:grow .6s ease-out;overflow:hidden}
+.bar span{display:flex;align-items:center;justify-content:center;height:86px;background:#8DB8EE;color:#0E1B33;font-size:14px;font-weight:600;text-align:center}
+.bv{font-weight:700;font-size:20px}.bl{color:#4A5975;font-size:15px}
+.dv{flex-direction:column;align-items:center;gap:16px}.dots{display:grid;grid-template-columns:repeat(20,14px);gap:7px}
+.dv i{display:block;width:14px;height:14px;border-radius:50%;background:#CFDAEA}.dv i.r{background:#E07A00}.dv i.y{background:#0A58B5}
+.key{display:flex;gap:22px;font-size:15px}.key span{display:flex;align-items:center;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start;margin-top:10px}
+.card{background:#fff;border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:26px}
+.page h3{font-size:26px;line-height:1.25}.page a.co{color:#0E1B33;text-decoration-color:#8DB8EE;text-decoration-thickness:2px;text-underline-offset:5px}
+.mut{color:#56647F}.lab{font-size:15px;font-weight:600;color:#56647F}.num{font-size:46px;line-height:1.15;color:#0A58B5}
+.ems{display:flex;flex-direction:column;gap:10px}.em{background:#F3F7FD;border-radius:12px}
+.em summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:54px;box-sizing:border-box;padding:12px 20px;border-radius:12px;color:#0A58B5;font-weight:600;cursor:pointer;list-style:none}
+.em summary::-webkit-details-marker{display:none}.em summary:hover{background:#E4EDFA}.em summary:focus-visible{outline:3px solid #E07A00;outline-offset:2px}
+.s::after{content:"Read"}.em[open] .s::after{content:"Close"}
+.mb{padding:8px 20px 22px;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.6;animation:show .3s ease-out}
+.tip{font-size:15px;font-weight:600;color:#8A4B00}
+.hl{position:relative;background:#CFE1FA;border-radius:3px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}.hl:hover{background:#B5D1F7}.hl:has(:checked){background:#FFDFA8}
+.nt{display:none;margin:8px 0;padding:10px 14px;border-radius:10px;background:#FFF3DC;color:#5C3300;font-weight:600;font-size:15px}.hl:has(:checked)+.nt{display:block;animation:show .25s ease-out}
+.bd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:10px;align-items:start}
+.ch{display:flex;flex-direction:column;gap:26px}.op{margin-top:10px}.op label{background:#fff}
+.out{background:#fff;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;min-height:300px;box-sizing:border-box;font-size:18px}.out b{color:#0A58B5}
+.why{margin-top:auto;padding-top:6px;font-size:16px;color:#5C3300}.why b{color:#5C3300}
+.a1,.a2,.a3,.b1,.b2,.b3{display:none}
+.bd:has(.s1:checked) .a1,.bd:has(.s2:checked) .a2,.bd:has(.s3:checked) .a3,.bd:not(:has([name=sig]:checked)) .a1,.bd:has(.w1:checked) .b1,.bd:has(.w2:checked) .b2,.bd:has(.w3:checked) .b3,.bd:not(:has([name=who]:checked)) .b1{display:block;animation:show .3s ease-out}
+.st2{max-width:820px}
+.win{background:#0B1730;color:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:22px}
+.win .num{color:#FFB454}.facts{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:12px}.win span{color:#B4C5E2;font-size:15px;font-weight:400}.facts b{font-weight:600}
+.hand{border-top:1px solid #2B3D61;padding-top:20px;display:flex;flex-direction:column;gap:18px;position:relative}
+.who{display:flex;align-items:center;gap:16px;position:relative}.who>div{display:flex;flex-direction:column;line-height:1.35}.who b{font-weight:600}
+.av{flex:none;width:56px;height:56px;border-radius:50%;background:#FFB454;color:#0B1730;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:19px;position:relative;z-index:1}
+.av.me{width:40px;height:40px;margin:0 8px;background:#2B3D61;color:#fff;font-size:14px}
+.who.ae b{font-family:"Space Grotesk",sans-serif;font-size:25px;font-weight:700;letter-spacing:-.01em}
+.who.ae::before{content:"";position:absolute;left:27px;top:-30px;height:44px;border-left:2px dashed #5E86C8}
+.ref{margin-top:16px;padding:16px 18px;border-radius:12px;background:#FFF3DC;color:#5C3300}.ref b{display:block;font-size:19px;color:#3D2200}
+.end{background:#0B1730;color:#fff;border-radius:20px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}.end p{font-size:20px;color:#DCE7F8;max-width:720px}.end .png{color:#FFB454;font-weight:600}
+.key2{font-size:19px;font-weight:600;line-height:1.5}
+.foot{font-size:14px;color:#56647F}
+@keyframes show{from{opacity:0;transform:translateY(-5px)}}@keyframes grow{from{transform:scaleY(.1)}}
+@media (max-width:760px){.sky{opacity:.4}.dots{grid-template-columns:repeat(10,14px)}}
+@media (prefers-reduced-motion:reduce){.page *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="hero">
+<svg class="sky" viewBox="0 0 1280 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><circle cx="483" cy="155" r="0.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="811" cy="245" r="1" fill="#FFFFFF" opacity="0.35"></circle><circle cx="136" cy="10" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="592" cy="409" r="0.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="1065" cy="274" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="353" cy="423" r="0.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="439" cy="13" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="396" cy="84" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="762" cy="44" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="794" cy="259" r="1" fill="#FFFFFF" opacity="0.35"></circle><circle cx="506" cy="242" r="1.3" fill="#FFFFFF" opacity="0.35"></circle><circle cx="1121" cy="430" r="1.3" fill="#FFFFFF" opacity="0.35"></circle><circle cx="597" cy="293" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="399" cy="211" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="590" cy="220" r="1.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="477" cy="156" r="1.3" fill="#FFFFFF" opacity="0.35"></circle><circle cx="166" cy="23" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="574" cy="265" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="702" cy="74" r="1" fill="#FFFFFF" opacity="0.35"></circle><circle cx="845" cy="103" r="1.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="376" cy="182" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="1205" cy="164" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="206" cy="429" r="0.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="468" cy="142" r="1" fill="#FFFFFF" opacity="0.35"></circle><circle cx="678" cy="90" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="52" cy="21" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="169" cy="458" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="669" cy="9" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="658" cy="78" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="159" cy="150" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="598" cy="69" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="1226" cy="81" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="19" cy="186" r="0.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="347" cy="186" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="1170" cy="49" r="1.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="868" cy="106" r="0.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="127" cy="28" r="1" fill="#FFFFFF" opacity="0.75"></circle><circle cx="306" cy="310" r="0.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="1004" cy="298" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="72" cy="62" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="410" cy="244" r="1" fill="#FFFFFF" opacity="0.35"></circle><circle cx="898" cy="210" r="1.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="448" cy="215" r="1.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="876" cy="425" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="384" cy="16" r="0.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="518" cy="124" r="1" fill="#FFFFFF" opacity="0.35"></circle><circle cx="854" cy="445" r="1.3" fill="#FFFFFF" opacity="0.35"></circle><circle cx="665" cy="26" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="239" cy="291" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="82" cy="253" r="1.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="880" cy="107" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="606" cy="336" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="645" cy="417" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="440" cy="335" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="803" cy="254" r="0.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="391" cy="22" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="261" cy="392" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="123" cy="445" r="1" fill="#FFFFFF" opacity="0.75"></circle><circle cx="951" cy="291" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="826" cy="199" r="1" fill="#FFFFFF" opacity="0.35"></circle><circle cx="432" cy="80" r="0.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="527" cy="59" r="1.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="455" cy="281" r="0.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="331" cy="343" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="965" cy="269" r="1.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="161" cy="17" r="0.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="1148" cy="442" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="284" cy="21" r="1.3" fill="#FFFFFF" opacity="0.35"></circle><circle cx="1071" cy="5" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="153" cy="43" r="1.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="420" cy="403" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="478" cy="388" r="1.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="194" cy="39" r="0.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="749" cy="262" r="1.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="909" cy="34" r="1" fill="#FFFFFF" opacity="0.75"></circle><circle cx="619" cy="428" r="1.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="242" cy="408" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="333" cy="90" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="1012" cy="440" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="1109" cy="2" r="1" fill="#FFFFFF" opacity="0.35"></circle><circle cx="638" cy="61" r="0.8" fill="#FFFFFF" opacity="0.5"></circle><circle cx="1230" cy="247" r="0.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="502" cy="210" r="1.3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="469" cy="392" r="1" fill="#FFFFFF" opacity="0.75"></circle><circle cx="3" cy="346" r="0.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="641" cy="278" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="625" cy="444" r="1.8" fill="#FFFFFF" opacity="0.75"></circle><circle cx="1264" cy="226" r="1.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="515" cy="394" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="696" cy="68" r="1.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="1240" cy="73" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="761" cy="101" r="1.3" fill="#FFFFFF" opacity="0.75"></circle><circle cx="1271" cy="452" r="0.8" fill="#FFFFFF" opacity="0.35"></circle><circle cx="824" cy="330" r="1" fill="#FFFFFF" opacity="0.5"></circle><circle cx="761" cy="167" r="1" fill="#FFFFFF" opacity="0.5"></circle>
+<circle cx="1110" cy="400" r="205" fill="none" stroke="#5E86C8" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"></circle>
+<circle cx="1110" cy="400" r="138" fill="#1C5FB8"></circle>
+<path d="M1010 350 q40 -46 92 -30 q26 34 -14 54 q-48 6 -78 -24 z M1124 420 q50 -34 92 -6 q-8 44 -56 48 q-34 -10 -36 -42 z" fill="#4F92E6"></path>
+<g class="orb"><g transform="translate(1110 195) rotate(90)"><path d="M0 -21 C 9 -11 9 6 6 14 L -6 14 C -9 6 -9 -11 0 -21 z" fill="#FFFFFF"></path><path d="M-6 6 L -13 17 L -6 14 z M6 6 L 13 17 L 6 14 z" fill="#FFB454"></path><path d="M-4 16 L 0 31 L 4 16 z" fill="#FFB454"></path><circle cx="0" cy="-4" r="3" fill="#1C5FB8"></circle></g></g>
+</svg>
+<div class="wrap hw">
+<h1>How I’m booking meetings with aerospace companies right now</h1>
+<p>And how two of them turned into <b>closed deals</b>.</p>
+<div class="by">By Jalen Chanthaboury</div>
+</div>
+</div>
+<div class="wrap main">
+<div class="sec">
+<h2>Space companies have the money. What they’re short on is people.</h2>
+<p class="lead">Here’s what recent industry reports and news show. Tap each one for the numbers and the source.</p>
+<div class="tabs">
+<div class="tb" role="radiogroup" aria-label="Reasons to target aerospace now">
+<label><input type="radio" name="why" class="t1">Money is pouring in</label>
+<label><input type="radio" name="why" class="t2">Governments want more</label>
+<label><input type="radio" name="why" class="t3">Talent is running thin</label>
+</div>
+<div class="pn p1"><div class="tx"><div class="big">$20.8B</div><div class="st">raised by space companies in three months. <a href="https://money.usnews.com/investing/news/articles/2026-10-14/space-startups-secure-record-20-8-billion-funding-as-infrastructure-bets-surge-report-shows" target="_blank" rel="noopener">That’s a record.</a></div><p>Almost half went to one company, Blue Origin. Take it out and it’s still a record.</p><p><b>What it means for us:</b> a company that just raised money has to show progress fast. That usually starts with hiring.</p></div>
+<div class="viz"><div class="bc"><div class="bv">$7.4B</div><div class="bar" style="height: 64px; background: #0A58B5"></div><div class="bl">Apr to Jun</div></div><div class="bc"><div class="bv">$20.8B</div><div class="bar" style="height: 180px; background: #0A58B5"><span>Blue Origin $10B</span></div><div class="bl">Jul to Sep</div></div></div></div>
+<div class="pn p2"><div class="tx"><div class="big">$32B to $71B</div><div class="st">That’s how much the US Space Force <a href="https://csps.aerospace.org/sites/default/files/2026-08/Wilson_FY27BudgetBrief_20260817.pdf" target="_blank" rel="noopener">wants its budget to grow</a> in one year.</div><p class="key2">The Space Force is a giant customer for space companies. When the Space Force spends more, space companies have to hire more people. LinkedIn helps them find those people.</p><p class="mut">Not approved yet. Spending is <a href="https://satnews.com/2026/12/14/congress-enacts-continuing-resolution-without-7-billion-in-golden-dome-and-artemis-anomalies/" target="_blank" rel="noopener">frozen at last year’s level through March 19</a>.</p></div>
+<div class="viz"><div class="bc"><div class="bv">$32B</div><div class="bar" style="height: 81px; background: #0A58B5"></div><div class="bl">2026 budget</div></div><div class="bc"><div class="bv">$71B</div><div class="bar" style="height: 180px; background: #8DB8EE"></div><div class="bl">2027 request</div></div></div></div>
+<div class="pn p3"><div class="tx"><div class="big">1 in 4</div><div class="st">space workers is <a href="https://news.clearancejobs.com/2026/08/29/space-companies-cant-hire-cleared-talent-fast-enough/" target="_blank" rel="noopener">close to retirement age.</a> Only 7% are under 25.</div><p>Engineers and experienced managers are getting harder to find, says the head of the Space Foundation.</p><p><b>What it means for us:</b> the people they need already have jobs. A job post alone won’t reach them.</p></div>
+<div class="viz dv"><div class="dots" role="img" aria-label="Of 100 space workers, about 25 are near retirement age and 7 are under 25"><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i></div><div class="key"><span><i class="r"></i>Near retirement</span><span><i class="y"></i>Under 25</span></div></div></div>
+</div>
+</div>
+<div class="sec">
+<h2>I got these two aerospace accounts in my book. Their niche technical hiring caught my eye.</h2>
+<p class="lead st2">So I looked into them more and used AI to help me tailor each email to the person reading it. Both booked a meeting with me, and both deals closed.</p>
+<div class="cards">
+<div class="card">
+<div><h3>A satellite company</h3><div class="mut">They build satellites and had just raised a big round of funding.</div></div>
+<div><div class="lab">What was going on</div><ul>
+<li><b>Fresh money:</b> they had just raised a big round</li>
+<li><b>Big hiring goal:</b> at least double the team in a year</li>
+<li><b>New talent leader:</b> their Head of Talent had just joined</li>
+</ul></div>
+<div><div class="lab">My angle</div><div>Late roadmaps for the VP. Helping the Head of Talent get set up for success as she ramps up in her new role.</div></div>
+<div class="ems"><div class="lab">What I sent them</div>
+<details class="em"><summary><span>Email to the VP of Engineering</span><span class="s"></span></summary>
+<div class="mb">
+<div class="tip">Tap a highlight to see why it works</div>
+<div style="color: #4A5975">Subject: LinkedIn 2026 Recruitment</div>
+<div>Hi [Name], I’m your point of contact at LinkedIn for hiring and recruiting.</div>
+<div><label class="hl"><input type="checkbox">Saw [Company] is actively scaling its engineering team right now.</label><span class="nt">Proves you looked before you wrote.</span></div>
+<div>The challenge with highly specialized engineering hiring is that <label class="hl"><input type="checkbox">the strongest candidates are rarely applying. They're already building complex systems elsewhere</label><span class="nt">Tells him something true about his own search: the best people already have jobs.</span> and need to be recruited proactively.</div>
+<div>When critical engineering roles stay open too long, <label class="hl"><input type="checkbox">roadmaps slip, existing engineers take on additional load, and hiring becomes a bottleneck to execution.</label><span class="nt">This is what an empty seat costs him. No product talk needed.</span></div>
+<div><b>LinkedIn Talent Solutions helps engineering leaders reach and engage specialized talent directly, rather than relying solely on inbound applicants or search firms.</b></div>
+<div>Open to a quick conversation to see how other high-growth engineering teams are approaching hiring for hard-to-fill technical roles?</div>
+<div>Book a time here: [calendar link]</div>
+</div>
+</details>
+<details class="em"><summary><span>Email to the Head of Talent</span><span class="s"></span></summary>
+<div class="mb">
+<div class="tip">Tap a highlight to see why it works</div>
+<div style="color: #4A5975">Subject: [Company] - 2026 LinkedIn Recruiting</div>
+<div>Hi [Name], <label class="hl"><input type="checkbox">congrats on joining [Company]! I'm sure you're drinking from a firehose as we speak.</label><span class="nt">She was brand new. A human hello beats a pitch.</span> I'm your point of contact here at LinkedIn for all things Recruiting &amp; Talent Development, nice to meet you.</div>
+<div><label class="hl"><input type="checkbox">I noticed you're actively hiring across engineering as the team continues to grow.</label><span class="nt">Ties the note to the work waiting on her desk.</span></div>
+<div>The challenge with highly specialized technical hiring is that <label class="hl"><input type="checkbox">the candidates you actually want usually aren't applying.</label><span class="nt">Says the hard part out loud, so she feels understood.</span> They're already employed, doing impactful work, and need to be recruited proactively.</div>
+<div>When critical engineering roles stay open too long, <label class="hl"><input type="checkbox">development timelines slip and existing teams end up carrying more than they should.</label><span class="nt">Gives her a reason to bring to engineering, not just HR.</span></div>
+<div>LinkedIn Recruiter helps companies reach and engage that talent directly, reducing reliance on inbound applicants and expensive search firms.</div>
+<div>Worth a brief chat?</div>
+</div>
+</details>
+</div>
+</div>
+<div class="card">
+<div><h3>A rocket launch company</h3><div class="mut">Think of an airport, but for rockets.</div><div class="ref"><b>The power of social proof</b>I mentioned another space company that already works with us, so they knew we get their world.</div></div>
+<div><div class="lab">What was going on</div><ul>
+<li><b>Hard roles to fill:</b> several niche technical openings on their website</li>
+<li><b>Big deadline:</b> a major customer needed them ready by a set date</li>
+</ul></div>
+<div><div class="lab">My angle</div><div>Project timelines for the COO. Workload for HR.</div></div>
+<div class="ems"><div class="lab">What I sent them</div>
+<details class="em"><summary><span>Email to the COO</span><span class="s"></span></summary>
+<div class="mb">
+<div class="tip">Tap a highlight to see why it works</div>
+<div style="color: #4A5975">Subject: [Company] - 2027 LinkedIn Recruiting</div>
+<div>Hi [Name],</div>
+<div>I’m your Talent Solutions Consultant at LinkedIn. Nice to meet you!</div>
+<div>Saw [Company] is hiring across <label class="hl"><input type="checkbox">operations program management, procurement, systems integration, and site safety.</label><span class="nt">Real job titles. This can’t be a mass email.</span> These positions are closely tied to execution. Leaving them open can <label class="hl"><input type="checkbox">create bottlenecks, stretch existing teams, and put pressure on project timelines.</label><span class="nt">A COO is judged on timelines, so that’s what is at stake.</span></div>
+<div>We're seeing similar hiring needs across the space industry. <label class="hl"><input type="checkbox">LinkedIn recently partnered with [a space company we work with] as they scale their workforce.</label><span class="nt">Social proof. They’d know the company I named.</span></div>
+<div>I'd be happy to share what we're seeing across the industry and compare notes on how LinkedIn could help [Company] secure the talent needed to keep execution on track.</div>
+<div>Worth a brief chat?</div>
+</div>
+</details>
+<details class="em"><summary><span>Email to the HR Generalist</span><span class="s"></span></summary>
+<div class="mb">
+<div class="tip">Tap a highlight to see why it works</div>
+<div style="color: #4A5975">Subject: [Company] - 2027 LinkedIn Recruiting</div>
+<div>Hi [Name],</div>
+<div>I’m your Talent Solutions Consultant at LinkedIn. Nice to meet you!</div>
+<div>Saw [Company] is hiring across <label class="hl"><input type="checkbox">procurement, program management, systems integration, and site safety.</label><span class="nt">Same openings as the COO email. The research gets used twice.</span> These are specialized roles, and finding qualified people across each discipline <label class="hl"><input type="checkbox">can put a lot on HR's plate.</label><span class="nt">Her problem is workload, not launch dates.</span></div>
+<div>We're seeing exciting growth across the space industry. <label class="hl"><input type="checkbox">LinkedIn recently partnered with [a space company we work with] as they scale their team,</label><span class="nt">Same social proof, worded for HR.</span> helping connect them with the talent needed to bring their vision to life.</div>
+<div>Would it be worth connecting to share what we're seeing across the industry and explore how LinkedIn could support your current searches?</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<div class="end">
+<h2>Train your AI chatbot to write emails like these</h2>
+<p>Start with your high priority accounts. I have a ChatGPT thread that’s just for personalized outreach, and I’m happy to share more.</p>
+<p class="png">Feel free to message me on LinkedIn. <span style="white-space: nowrap">-Jalen Chanthaboury</span></p>
+</div>
+<div class="foot">Company names, people and deal details are removed. Emails are trimmed.</div>
+</div>
+</div>
+</body>
+</html>
